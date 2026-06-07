@@ -1,78 +1,61 @@
 # AI Video Creator 🎬
 
-AI 短剧 + AI 漫剧一键创作流水线。
+AI **短剧** + AI **漫剧** 一键创作流水线。
 
-## 完整流程
-
-```
-输入: 故事主题
-  ↓
-① 分镜脚本 (LLM)    →  剧情 + 画面描述 + 台词
-② 批量生图 (Agnes)   →  每场景一张漫画风格图
-③ 配音 (edge-tts)   →  每场景一段语音
-④ 视频合成 (moviepy) →  Ken Burns + 转场 + BGM
-  ↓
-输出: 短视频 (.mp4)
-```
-
-## 项目结构
+## 目录结构
 
 ```
 ai-video-creator/
-├── scripts/
-│   ├── pipeline.py           ← 流水线编排入口
-│   ├── storyboard.py         ← 分镜脚本生成
-│   ├── generate_images.py    ← 批量生图
-│   ├── generate_voice.py     ← 配音生成 (edge-tts)
-│   └── compose_video.py      ← 视频合成 (moviepy)
+├── docs/                      # 短剧创作文档（每个环节独立文件）
+│   ├── 01-选题策划/            # 选题方案、市场分析
+│   ├── 02-剧本创作/            # 人物小传、剧本、对白
+│   ├── 03-视觉设定/            # 角色形象、场景风格、色板
+│   └── 04-分镜拆解/            # 分镜表、镜头语言
+├── scripts/                   # 自动化脚本
+│   ├── pipeline.py            # 视频流水线编排
+│   ├── storyboard.py          # 分镜脚本生成
+│   ├── generate_images.py     # 批量生图 (Agnes)
+│   ├── generate_voice.py      # 配音 (edge-tts)
+│   └── compose_video.py       # 视频合成 (moviepy)
 ├── config/
-│   └── settings.py           ← 配置管理
-├── data/
-│   ├── storyboards/          ← 分镜脚本 JSON
-│   ├── images/               ← 生成图片
-│   ├── audio/                ← 配音片段
-│   ├── bgm/                  ← 背景音乐
-│   └── output/               ← 最终视频
-├── .env.example              ← API Key 配置模板
+│   └── settings.py            # 配置管理
+├── assets/                    # 当前短剧相关素材
+│   ├── images/                # 生成图片（按场景组织）
+│   ├── audio/                 # 配音片段
+│   └── bgm/                   # 背景音乐
+├── output/                    # 最终成片
+├── data/                      # 旧流水线的分镜/图片/音频（兼容旧版）
+│   ├── storyboards/
+│   ├── images/
+│   ├── audio/
+│   ├── bgm/
+│   └── output/
+├── .env.example
 └── README.md
 ```
 
+## 短剧创作全流程
+
+```
+选题策划 → 剧本创作 → 视觉设定 → 分镜拆解 → 素材生成 → 剪辑合成 → 审核迭代 → 发布推广
+│          │           │          │          │          │          │          │
+└─ docs/01  └─ docs/02  └─ docs/03 └─ docs/04  └─ assets/ └─ output/ └─ 讨论   └─ 视频号
+```
+
+每个新建短剧项目，在 `docs/` 下按环节逐步产出文件。
+
 ## 快速开始
 
-### 1. 配置 API Key
-
 ```bash
+# 依赖
+pip install edge-tts moviepy Pillow python-dotenv
+
+# 配置
 cp .env.example .env
 # 编辑 .env 填入 AGNES_IMAGE_KEY
+
+# 新短剧：从选题策划开始
 ```
-
-### 2. 安装依赖
-
-```bash
-pip install edge-tts moviepy Pillow python-dotenv
-```
-
-### 3. 在 Hermes Agent 中创作
-
-> "帮我做一个AI漫剧，主题是xxx，8个场景"
-
-Hermes 会自动执行全流程。
-
-### 4. CLI 执行
-
-```bash
-python3 scripts/pipeline.py run --topic "程序员穿越到古代当军师" --scenes 8
-```
-
-## 支持的画面风格
-
-| 风格 | 适用场景 |
-|------|---------|
-| comic | 搞笑漫剧、日常 |
-| anime | 日系动漫风格 |
-| ink_wash | 古风、水墨 |
-| american_comic | 美式漫画、硬朗 |
-| chibi | Q版可爱风 |
 
 ## 技术栈
 
